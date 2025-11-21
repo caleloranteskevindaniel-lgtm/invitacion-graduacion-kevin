@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Invitación de Graduación - Kevin</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    
+    <link rel="icon" type="image/png" href="https://i.ibb.co/3Wf4Q7B/favicon-dorado.png"> 
+    
+    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Pinyon+Script&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 💡 TOQUE FINAL DE ELEGANCIA: DESPLAZAMIENTO SUAVE */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Reseteo básico y box-sizing para consistencia */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Variables de color y estilos */
+        :root { 
+            --color-azul-marino: #002147; 
+            --color-acento-dorado: #FFD700; 
+            --color-texto-principal: #fff; 
+            --tamanio-fecha-base: 55px; 
+            --tamanio-ubicacion: 18px;
+            --color-brillo-linea: rgba(255, 215, 0, 0.4); 
+            --color-sombra-linea: rgba(50, 25, 0, 0.6); 
+        }
+        
+        /* [ESTILOS GENERALES] */
+        body { 
+            overflow-x: hidden; 
+            background-color: var(--color-azul-marino); 
+            color: var(--color-texto-principal); 
+            min-height: 100vh;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: flex-start; 
+        }
+
+        /* 💥 SECCIÓN PARA LA IMAGEN DE FONDO (PARALLAX Y ESTÁTICA) */
+        .parallax-section {
+            width: 100%;
+            height: 100vh; 
+            background-image: url('https://i.imgur.com/n4h2CPI.jpeg'); 
+            background-size: cover; 
+            background-repeat: no-repeat; 
+            background-position: center center; 
+            background-attachment: fixed; 
+            background-color: var(--color-azul-marino); 
+            position: relative; 
+            z-index: 1; 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; 
+            align-items: center;
+            transition: none; 
+        }
+
+        /* Superposición */
+        .parallax-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 33, 71, 0.25); 
+            z-index: 1; 
+        }
+        
+        /* 🚀 INDICADOR DE SCROLL TIPO "METEORITO INVERSO" */
+        @keyframes meteor-swipe {
+            0% { transform: translateY(100px) scale(0.6); opacity: 0; }
+            15% { opacity: 0.9; transform: translateY(80px) scale(1); }
+            70% { transform: translateY(-100px) scale(0.7); opacity: 0.1; }
+            100% { transform: translateY(-120px) scale(0.5); opacity: 0; }
+        }
+        
+        .swipe-indicator {
+            position: absolute;
+            bottom: 30px; 
+            z-index: 3; 
+            width: 45px; 
+            height: 45px; 
+            background: rgba(255, 255, 255, 0.3); 
+            border-radius: 50%; 
+            animation: meteor-swipe 2.8s infinite ease-out; 
+            pointer-events: none; 
+            transition: opacity 0.3s ease-out;
+        }
+        
+        /*⬇️ LÓGICA DE ANIMACIÓN (MENEARSE) APLICADA AL CONTENEDOR AZUL ⬇️ */
+        @keyframes page-breath {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); } /* Movimiento sutil */
+        }
+        
+        /* Contenedor principal del contenido de la invitación (se desliza) */
+        .contenido-flotante {
+            padding: 50px 5%; 
+            text-align: center; 
+            position: relative; 
+            min-height: 100vh; 
+            padding-top: 0; 
+            z-index: 2; 
+            width: 100%; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            
+            background-color: var(--color-azul-marino); 
+            box-shadow: 0 0 20px rgba(0,0,0,0.5); 
+
+            /* APLICAMOS LA ANIMACIÓN AL CONTENEDOR AZUL (SOLO CUANDO NO HAY SCROLL) */
+            animation: page-breath 4s infinite alternate ease-in-out; 
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+
+        /* 💡 PAUSAMOS LA ANIMACIÓN CUANDO SE HACE SCROLL */
+        body.scrolled .contenido-flotante {
+             animation-play-state: paused; 
+             transform: translateY(0); 
+        }
+
+        /* 💡 OCULTAMOS EL INDICADOR DE SCROLL CUANDO SE HACE SCROLL */
+        body.scrolled .swipe-indicator {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* LÍNEAS VERTICALES DORADAS */
+        .contenido-flotante::before,
+        .contenido-flotante::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            height: 100%; 
+            width: 3px; 
+            background: linear-gradient(to bottom, var(--color-acento-dorado), #a36f00, var(--color-acento-dorado)); 
+            box-shadow: 0 0 8px 1px var(--color-brillo-linea), 
+                        0 0 12px 3px var(--color-sombra-linea); 
+            z-index: 1; 
+        }
+        .contenido-flotante::before { left: 50px; }
+        .contenido-flotante::after { right: 50px; }
+
+        /* Estilos de contenido y texto... (se mantienen) */
+        .contenido-restante { padding-top: 20px; text-align: center; width: 100%; display: flex; flex-direction: column; align-items: center; }
+        .reveal { position: relative; transform: translateY(30px); opacity: 0; transition: all 0.7s ease; }
+        .reveal.active { transform: translateY(0); opacity: 1; }
+        
+        /* 🚨 AJUSTE AQUÍ: REDUCIDO margin-bottom a 15px */
+        .instruccion-audio { 
+            font-family: 'Cinzel', serif; 
+            font-size: 14px; 
+            color: rgba(255, 255, 255, 0.9); 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            margin-bottom: 15px; /* Reducido de 30px */
+            animation: soft-pulse 2s infinite ease-in-out; 
+        }
+        @keyframes soft-pulse { 0% { opacity: 0.9; } 50% { opacity: 0.5; } 100% { opacity: 0.9; } }
+        
+        .frase-invitacion, .titulo-espera { font-family: 'Pinyon Script', cursive; font-size: 45px; color: var(--color-acento-dorado); text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); line-height: 1.2; max-width: 90%; margin: 30px auto 20px auto; display: block; }
+        .parrafo-descriptivo { font-family: 'Cinzel', serif; font-size: 20px; text-transform: uppercase; color: var(--color-texto-principal); max-width: 90%; margin: 0 auto 30px auto; }
+        .parrafo-largo-inferior { font-family: 'Cinzel', serif; font-size: 18px; text-transform: uppercase; color: var(--color-texto-principal); text-align: center; max-width: 90%; margin: 50px auto 30px auto; line-height: 1.6; }
+        .seccion-despedida { 
+            width: 100%; 
+            text-align: center; 
+            margin-top: 0px; 
+            margin-bottom: 50px; 
+        }
+        .parrafo-rsvp { font-family: 'Cinzel', serif; font-size: 18px; color: var(--color-texto-principal); font-weight: 400; text-transform: uppercase; letter-spacing: 1px; max-width: 90%; margin: 15px auto 20px auto; line-height: 1.4; }
+        .sugerencia-regalo { font-family: 'Cinzel', serif; font-size: 15px; color: var(--color-acento-dorado); font-weight: 300; text-transform: uppercase; letter-spacing: 1px; max-width: 90%; margin: 20px auto 0 auto; line-height: 1.6; }
+        .agradecimiento { font-family: 'Dancing Script', cursive; text-transform: capitalize; font-size: 70px; color: var(--color-acento-dorado); text-shadow: 0 0 10px rgba(255, 215, 0, 0.7); line-height: 1.1; margin-bottom: 10px; }
+        .mensaje-final { font-family: 'Cinzel', serif; font-size: 16px; color: var(--color-texto-principal); text-transform: uppercase; letter-spacing: 2px; max-width: 90%; margin: 0 auto; }
+        .ubicacion { font-family: 'Cinzel', serif; font-size: var(--tamanio-ubicacion); color: var(--color-acento-dorado); font-weight: 400; text-transform: uppercase; letter-spacing: 2px; margin: 20px auto 50px auto; max-width: 80%; line-height: 1.4; }
+        
+        /* ---------------------------------------------------- */
+        /* --- ESTILOS DEL COUNTDOWN (Ajustados) --- */
+        /* ---------------------------------------------------- */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap; 
+        }
+
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 15px; 
+            padding: 10px 0;
+            min-width: 80px; 
+        }
+
+        .time-value {
+            font-family: 'Cinzel', serif;
+            font-size: 60px; 
+            font-weight: 700;
+            color: var(--color-acento-dorado);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            line-height: 1;
+        }
+
+        .time-label {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            color: var(--color-texto-principal);
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- ESTILOS DEL REPRODUCTOR DE AUDIO (Ajustados) --- */
+        /* ---------------------------------------------------- */
+        /* 🚨 AJUSTE AQUÍ: REDUCIDO margin-top a 10px (estaba en 20px) */
+        .modern-audio-player-wrapper {
+            width: 100%;
+            max-width: 350px; 
+            margin: 10px auto 40px auto; /* Reducido margin-top a 10px */
+            background-color: rgba(0, 0, 0, 0.4); 
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px); 
+            border: 1px solid rgba(255, 215, 0, 0.3); 
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        #playPauseBtn {
+            background: var(--color-acento-dorado);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            flex-shrink: 0; 
+        }
+
+        #playPauseBtn:hover {
+            background-color: #e6b800; 
+            transform: scale(1.05);
+        }
+
+        #playIcon {
+            color: var(--color-azul-marino); 
+            font-size: 20px;
+        }
+
+        .progress-container {
+            flex-grow: 1; 
+            display: flex;
+            align-items: center;
+            margin-left: 15px;
+            position: relative;
+            height: 30px; 
+        }
+
+        .current-time, .duration {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0 5px;
+            flex-shrink: 0; 
+        }
+
+        .progress-bar-bg {
+            flex-grow: 1;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #FFD700, #FFA000); 
+            border-radius: 3px;
+            transition: width 0.1s linear;
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- ESTILOS DEL COLLAGE PEGADO Y DESORDENADO (FINAL) --- */
+        /* ---------------------------------------------------- */
+        .seccion-collage-desordenado {
+            position: relative; 
+            width: 90%; 
+            max-width: 700px; 
+            min-height: 700px; 
+            padding-bottom: 200px; 
+            margin: 60px auto 0px auto; 
+            overflow: hidden; 
+            padding: 8px; 
+        }
+
+        .collage-desordenado-item {
+            position: absolute; 
+            width: 28%; 
+            max-width: 200px; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); 
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, z-index 0.3s ease-in-out;
+            border: 4px solid white; 
+            border-radius: 0; 
+            overflow: hidden; 
+        }
+        
+        .collage-desordenado-item img {
+            display: block;
+            width: 100%;
+            height: auto; 
+            object-fit: contain; 
+            object-position: center; 
+        }
+
+        .collage-desordenado-item:hover {
+            transform: scale(1.1) rotate(0deg) !important; 
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.7); 
+            z-index: 100; 
+        }
+
+        /* 🚀 Posiciones Pegadas, No Superpuestas (Desktop) */
+        /* Estas posiciones están optimizadas para Desktop */
+        
+        .collage-desordenado-item:nth-child(1) { top: 0px; left: 0px; transform: rotate(-8deg); width: 22%; z-index: 1; } 
+        .collage-desordenado-item:nth-child(2) { top: 15px; left: 25%; transform: rotate(5deg); width: 20%; z-index: 2; } 
+        .collage-desordenado-item:nth-child(3) { top: 0px; left: 50%; transform: rotate(-15deg); width: 25%; z-index: 3; } 
+        .collage-desordenado-item:nth-child(4) { top: 15px; left: 78%; transform: rotate(10deg); width: 20%; z-index: 4; } 
+        
+        .collage-desordenado-item:nth-child(5) { top: 100px; left: 0px; transform: rotate(-4deg); width: 23%; z-index: 5; } 
+        .collage-desordenado-item:nth-child(6) { top: 80px; left: 20%; transform: rotate(3deg); width: 22%; z-index: 6; } 
+        .collage-desordenado-item:nth-child(7) { top: 120px; left: 45%; transform: rotate(-10deg); width: 25%; z-index: 7; } 
+        .collage-desordenado-item:nth-child(8) { top: 160px; left: 75%; transform: rotate(6deg); width: 20%; z-index: 8; } 
+        
+        .collage-desordenado-item:nth-child(9) { top: 220px; left: 0px; transform: rotate(-2deg); width: 21%; z-index: 9; } 
+        .collage-desordenado-item:nth-child(10) { top: 200px; left: 22%; transform: rotate(11deg); width: 25%; z-index: 10; } 
+        .collage-desordenado-item:nth-child(11) { top: 250px; left: 50%; transform: rotate(-7deg); width: 26%; z-index: 11; } 
+        .collage-desordenado-item:nth-child(12) { top: 280px; left: 0%; transform: rotate(8deg); width: 18%; z-index: 12; } 
+        
+        .collage-desordenado-item:nth-child(13) { top: 320px; left: 70%; transform: rotate(-5deg); width: 22%; z-index: 13; } 
+        .collage-desordenado-item:nth-child(14) { top: 360px; left: 20%; transform: rotate(4deg); width: 20%; z-index: 14; } 
+        .collage-desordenado-item:nth-child(15) { top: 390px; left: 45%; transform: rotate(-9deg); width: 17%; z-index: 15; } 
+        .collage-desordenado-item:nth-child(16) { top: 440px; left: 0%; transform: rotate(7deg); width: 25%; z-index: 16; } 
+        
+        .collage-desordenado-item:nth-child(17) { top: 490px; left: 70%; transform: rotate(-13deg); width: 20%; z-index: 17; } 
+        .collage-desordenado-item:nth-child(18) { top: 530px; left: 25%; transform: rotate(14deg); width: 23%; z-index: 18; } 
+        .collage-desordenado-item:nth-child(19) { top: 570px; left: 55%; transform: rotate(-5deg); width: 18%; z-index: 19; } 
+        .collage-desordenado-item:nth-child(20) { top: 610px; left: 80%; transform: rotate(9deg); width: 20%; z-index: 20; } 
+        
+        .collage-desordenado-item:nth-child(21) { top: 670px; left: 0%; transform: rotate(-12deg); width: 17%; z-index: 21; } 
+        .collage-desordenado-item:nth-child(22) { top: 720px; left: 40%; transform: rotate(12deg); width: 19%; z-index: 22; } 
+        .collage-desordenado-item:nth-child(23) { top: 770px; left: 50%; transform: rotate(-6deg); width: 24%; z-index: 23; } 
+
+
+        /* ---------------------------------------------------- */
+        /* --- ESTILOS DE FECHA Y HORA (OPTIMIZADO) --- */
+        /* ---------------------------------------------------- */
+        .fecha-hora-contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto 30px auto; 
+            max-width: 90%;
+            color: var(--color-acento-dorado);
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .fecha-hora-contenido {
+            display: flex;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.3); 
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .bloque-fecha {
+            display: flex;
+            flex-direction: row; 
+            align-items: baseline;
+            margin-right: 15px; 
+            white-space: nowrap; 
+        }
+
+        .fecha-dia {
+            font-size: 45px; 
+            margin-right: 5px;
+            line-height: 1;
+        }
+
+        .fecha-texto {
+            font-size: 20px; 
+            line-height: 1;
+        }
+
+        .bloque-hora {
+            display: flex;
+            align-items: baseline;
+            white-space: nowrap;
+            padding-left: 15px;
+            border-left: 1px solid rgba(255, 215, 0, 0.5); 
+        }
+
+        .hora-principal {
+            font-size: 45px; 
+            line-height: 1;
+            margin-right: 5px;
+        }
+
+        .hora-pm {
+            font-size: 20px; 
+            line-height: 1;
+        }
+
+
+        /* 📱 MEDIA QUERY PARA TELÉFONOS MÓVILES */
+        @media screen and (max-width: 600px) {
+            .parallax-section {
+                height: 70vh; 
+                background-size: cover; 
+            }
+            .frase-invitacion, .titulo-espera { font-size: 35px; } 
+            
+            /* Ajuste de líneas verticales para móvil (margen más pequeño) */
+            .contenido-flotante::before { left: 15px; }
+            .contenido-flotante::after { right: 15px; }
+
+            /* 🚨 AJUSTE AQUÍ para móvil */
+            .instruccion-audio { 
+                margin-bottom: 5px; /* Más pequeño aún en móvil */
+            }
+
+            .modern-audio-player-wrapper {
+                margin: 5px auto 40px auto; /* Reducido margin-top a 5px en móvil */
+                max-width: 90%;
+                padding: 8px 10px;
+            }
+
+            /* 💥 COLLAGE ESTILO CANVA EN MÓVIL (COMPACTO Y DESORDENADO EN EL CENTRO) */
+            .seccion-collage-desordenado {
+                min-height: 1500px; /* Suficiente altura para que todas las fotos quepan */
+                padding-bottom: 50px; 
+                margin: 40px auto 0px auto; 
+                padding: 3px; 
+                overflow: visible; /* Permitir que las fotos sobresalgan un poco si es necesario */
+                display: block; /* Asegura que el contenedor no interfiera con el posicionamiento absoluto */
+            }
+            .collage-desordenado-item {
+                position: absolute; 
+                border: 2px solid white; 
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+                transform-origin: center center; /* Asegura que la rotación sea desde el centro */
+            }
+            
+            /* 🚀 POSICIONES DE COLLAGE MÓVIL (SIN CAMBIOS) */
+            .collage-desordenado-item:nth-child(1) { top: 0px; left: 10%; width: 45%; transform: rotate(-8deg); z-index: 10; } 
+            .collage-desordenado-item:nth-child(2) { top: 40px; left: 45%; width: 40%; transform: rotate(12deg); z-index: 15; margin-left: -15px;}
+            .collage-desordenado-item:nth-child(3) { top: 90px; left: 0%; width: 50%; transform: rotate(3deg); z-index: 12; margin-top: -20px;} 
+            .collage-desordenado-item:nth-child(4) { top: 150px; left: 55%; width: 35%; transform: rotate(-10deg); z-index: 11; margin-left: -10px;} 
+            
+            .collage-desordenado-item:nth-child(5) { top: 200px; left: 20%; width: 40%; transform: rotate(6deg); z-index: 18; margin-top: -30px;} 
+            .collage-desordenado-item:nth-child(6) { top: 250px; left: 60%; width: 45%; transform: rotate(-5deg); z-index: 20; margin-left: -20px;} 
+            .collage-desordenado-item:nth-child(7) { top: 320px; left: 0%; width: 48%; transform: rotate(8deg); z-index: 17; margin-top: -15px;} 
+            .collage-desordenado-item:nth-child(8) { top: 380px; left: 50%; width: 42%; transform: rotate(-3deg); z-index: 16; margin-left: -10px;} 
+            
+            .collage-desordenado-item:nth-child(9) { top: 450px; left: 15%; width: 43%; transform: rotate(-7deg); z-index: 22; margin-top: -25px;} 
+            .collage-desordenado-item:nth-child(10) { top: 500px; left: 60%; width: 38%; transform: rotate(10deg); z-index: 25; margin-left: -15px;} 
+            .collage-desordenado-item:nth-child(11) { top: 570px; left: 5%; width: 47%; transform: rotate(2deg); z-index: 21; margin-top: -20px;} 
+            .collage-desordenado-item:nth-child(12) { top: 630px; left: 50%; width: 40%; transform: rotate(-9deg); z-index: 23; margin-left: -10px;} 
+            
+            .collage-desordenado-item:nth-child(13) { top: 700px; left: 25%; width: 35%; transform: rotate(5deg); z-index: 28; margin-top: -30px;} 
+            .collage-desordenado-item:nth-child(14) { top: 750px; left: 65%; width: 42%; transform: rotate(-2deg); z-index: 27; margin-left: -15px;} 
+            .collage-desordenado-item:nth-child(15) { top: 820px; left: 0%; width: 48%; transform: rotate(7deg); z-index: 26; margin-top: -20px;} 
+            .collage-desordenado-item:nth-child(16) { top: 880px; left: 50%; width: 43%; transform: rotate(-4deg); z-index: 29; margin-left: -10px;} 
+            
+            .collage-desordenado-item:nth-child(17) { top: 950px; left: 15%; width: 38%; transform: rotate(10deg); z-index: 30; margin-top: -30px;} 
+            .collage-desordenado-item:nth-child(18) { top: 1000px; left: 55%; width: 45%; transform: rotate(-3deg); z-index: 31; margin-left: -15px;}
+            .collage-desordenado-item:nth-child(19) { top: 1070px; left: 0%; width: 40%; transform: rotate(6deg); z-index: 32; margin-top: -20px;}
+            .collage-desordenado-item:nth-child(20) { top: 1120px; left: 50%; width: 47%; transform: rotate(-8deg); z-index: 33; margin-left: -10px;}
+            .collage-desordenado-item:nth-child(21) { top: 1190px; left: 25%; width: 35%; transform: rotate(1deg); z-index: 34; margin-top: -30px;}
+            .collage-desordenado-item:nth-child(22) { top: 1240px; left: 65%; width: 42%; transform: rotate(4deg); z-index: 35; margin-left: -15px;}
+            .collage-desordenado-item:nth-child(23) { top: 1310px; left: 5%; width: 48%; transform: rotate(-5deg); z-index: 36; margin-top: -20px;}
+
+            /* Ajustes para el countdown en móvil */
+            .time-block {
+                margin: 0 5px; 
+                min-width: 60px; 
+            }
+            .time-value { font-size: 40px; } 
+            .time-label { font-size: 12px; }
+            
+            /* Ajustes para el reproductor de audio en móvil (ya ajustados arriba) */
+            #playPauseBtn { width: 40px; height: 40px; }
+            #playIcon { font-size: 18px; }
+            .current-time, .duration { font-size: 11px; }
+            .progress-container { margin-left: 10px; }
+
+            /* Ajuste de fecha y hora para móvil */
+            .fecha-hora-contenido {
+                padding: 8px 12px;
+            }
+            .bloque-fecha {
+                margin-right: 10px;
+            }
+            .fecha-dia { font-size: 35px; }
+            .fecha-texto { font-size: 16px; }
+            .hora-principal { font-size: 35px; }
+            .hora-pm { font-size: 16px; }
+            .bloque-hora {
+                padding-left: 10px;
+            }
+        }
+    </style>
+</head>
+<body style="background-color: #002147; color: white;"> 
+    
+    
+<div class="parallax-section">
+    <div class="swipe-indicator"></div>
+</div>
+
+    
+<div class="contenido-flotante" id="contenido-principal"> <div class="contenido-restante">
+            
+            <p class="instruccion-audio reveal">DA CLICK EN REPRODUCIR</p>
+            
+            <div class="modern-audio-player-wrapper reveal">
+                <div class="player-controls">
+                    <audio loop id="musicaFondo" preload="auto">
+                        
+                        <source src="https://raw.githubusercontent.com/caleloranteskevindaniel-lgtm/cancioninvi/main/musica-kevin.mp3" type="audio/mpeg"> 
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+
+                    <button id="playPauseBtn" class="play-btn">
+                        <i id="playIcon" class="fas fa-play"></i> 
+                    </button>
+                    
+                    <div class="progress-container">
+                        <span class="current-time" id="currentTime">0:00</span>
+                        <div class="progress-bar-bg" id="progressBarBg">
+                            <div class="progress-bar-fill" id="progressBarFill"></div>
+                        </div>
+                        <span class="duration" id="durationTime">0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="frase-invitacion reveal">-Te Invitamos-</h1> 
+            
+            <p class="parrafo-descriptivo reveal">
+                ACOMPAÑAME A CELEBRAR MI FIESTA DE GRADUACIÓN, UNA NOCHE LLENA DE MAGIA, ALEGRÍA Y MOMENTOS INOLVIDABLES.
+            </p>
+            
+            <p class="titulo-espera reveal">¡Te Espero! Faltan</p>
+            
+            <div id="countdown" class="reveal">
+                <div class="time-block">
+                    <span class="time-value" id="days">00</span>
+                    <span class="time-label">DÍAS</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="hours">00</span>
+                    <span class="time-label">HORAS</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="minutes">00</span>
+                    <span class="time-label">MINUTOS</span>
+                </div>
+                <div class="time-block">
+                    <span class="time-value" id="seconds">00</span>
+                    <span class="time-label">SEGUNDOS</span>
+                </div>
+            </div>
+            
+            <div class="fecha-hora-contenedor reveal">
+                <div class="fecha-hora-contenido">
+                    <div class="bloque-fecha">
+                        <span class="fecha-dia">13</span>
+                        <span class="fecha-texto">de Diciembre</span>
+                    </div>
+                    
+                    <div class="bloque-hora">
+                        <span class="hora-principal">4</span><span class="hora-pm">pm</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="ubicacion reveal">
+                LUGAR: JARDÍN SAN LUIS, BÁRCENAS VILLA NUEVA
+            </p>
+            
+            <p class="parrafo-largo-inferior reveal">
+                ES UN HONOR PARA MÍ INVITARTE A MI FIESTA DE GRADUACIÓN, UN MOMENTO INOLVIDABLE QUE MARCA EL FIN DE UNA ETAPA Y EL COMIENZO DE UNA NUEVA AVENTURA. QUIERO COMPARTIR CONTIGO LA ALEGRÍA Y LA EMOCIÓN DE ESTE LOGRO, RODEADO DE AMIGOS Y FAMILIARES QUE HAN SIDO MI APOYO, Y MOTIVACIÓN A LO LARGO DE ESTOS AÑOS. SERÁ UNA NOCHE LLENA DE MÚSICA, BAILE Y RECUERDOS, DONDE PODREMOS CELEBRAR JUNTOS ESTE IMPORTANTE LOGRO EN MI VIDA. TE ESPERO PARA QUE SEAS PARTE DE ESTA CELEBRACIÓN Y PARA QUE JUNTOS PODAMOS DISFRUTAR DE UN MOMENTO INOLVIDABLE.
+            </p>
+            
+            
+            <div class="seccion-collage-desordenado reveal">
+                
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/6HO9ZRe.jpeg" alt="Foto de Kevin 1">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/R00aaco.jpeg" alt="Foto de Kevin 2">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/LWCLVov.jpeg" alt="Foto de Kevin 3">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/fXOjvmY.jpeg" alt="Foto de Kevin 4">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/ebOtpe8.jpeg" alt="Foto de Kevin 5">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/Y2FYRVu.jpeg" alt="Foto de Kevin 6">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/HEkYZnm.jpeg" alt="Foto de Kevin 7">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/5dJrxnK.jpeg" alt="Foto de Kevin 8">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/0kb3Bhh.jpeg" alt="Foto de Kevin 9">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/8cNpu2J.jpeg" alt="Foto de Kevin 10">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://i.imgur.com/VvRe7fd.jpeg" alt="Foto de Kevin 11">
+                </div>
+                
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/4i48RPL.jpeg" alt="Nueva Foto de Kevin 12">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/nLkZt62.jpeg" alt="Nueva Foto de Kevin 13">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/yl5vyCA.jpeg" alt="Nueva Foto de Kevin 14">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/TSRVaX5.jpeg" alt="Nueva Foto de Kevin 15">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/mHiDn20.jpeg" alt="Nueva Foto de Kevin 16">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/RxLnJZv.jpeg" alt="Nueva Foto de Kevin 17">
+                </div>
+                
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/tg3Pi2P.jpeg" alt="Nueva Foto de Kevin 18">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/J91neAk.jpeg" alt="Nueva Foto de Kevin 19">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/XckG1mY.jpeg" alt="Nueva Foto de Kevin 20">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/6xj6ztJ.jpeg" alt="Nueva Foto de Kevin 21">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/pTledTG.jpeg" alt="Nueva Foto de Kevin 22">
+                </div>
+                <div class="collage-desordenado-item">
+                    <img src="https://imgur.com/CUdlTo7.jpeg" alt="Nueva Foto de Kevin 23">
+                </div>
+                
+            </div>
+            
+            <div class="seccion-despedida">
+
+                <p class="parrafo-rsvp reveal">
+                    Por favor, confirma tu asistencia antes del 30 de noviembre para que puedas ser parte de la celebración
+                </p>
+                
+                <p class="agradecimiento reveal">Gracias</p>
+                <p class="mensaje-final reveal">ESPERAMOS PODER CONTAR CON TU PRESENCIA ESE DÍA</p>
+
+                <p class="sugerencia-regalo reveal">
+                    Si deseas hacerme un regalo, te agradecería que sea en efectivo. Esto me permitirá utilizarlo para alcanzar mis metas y objetivos futuros.
+                </p>
+                
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // --- FUNCIÓN DE SCROLL REVEAL (Repetible) ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementBottom = reveals[i].getBoundingClientRect().bottom;
+                var elementVisible = 50; 
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                } 
+                
+                if (elementTop > windowHeight || elementBottom < 0) {
+                     // Solo quitar la clase si el elemento no es el audio o el reproductor para evitar interrupción
+                     if(!reveals[i].classList.contains('instruccion-audio') && !reveals[i].classList.contains('modern-audio-player-wrapper')){
+                        reveals[i].classList.remove("active");
+                     }
+                }
+            }
+        }
+        
+        window.addEventListener("scroll", reveal);
+        reveal();
+        
+        // --- LÓGICA DE SCROLL PARA INTERACTIVIDAD DE PÁGINA (PAUSA LA ANIMACIÓN) ---
+        const body = document.body;
+        let isScrolled = false;
+        
+        window.addEventListener('scroll', () => {
+            // Si el desplazamiento vertical es mayor a 5 píxeles (empezó el scroll)
+            if (window.scrollY > 5) {
+                if (!isScrolled) {
+                    body.classList.add('scrolled'); // Detiene la animación en CSS
+                    isScrolled = true;
+                }
+            } else { // Si está de vuelta arriba
+                if (isScrolled) {
+                    body.classList.remove('scrolled'); // Permite que la animación se reanude
+                    isScrolled = false;
+                }
+            }
+        });
+
+
+        // --- LÓGICA DEL REPRODUCTOR DE AUDIO (Corregido y Estilizado) ---
+        const musicaFondo = document.getElementById('musicaFondo');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playIcon = document.getElementById('playIcon');
+        const progressBarFill = document.getElementById('progressBarFill');
+        const progressBarBg = document.getElementById('progressBarBg');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationTimeEl = document.getElementById('durationTime');
+
+        function formatTime(time) {
+            const minutes = Math.floor(time / 60);
+            const seconds = Math.floor(time % 60);
+            return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        }
+
+        musicaFondo.onloadedmetadata = function() {
+            durationTimeEl.textContent = formatTime(musicaFondo.duration);
+        };
+        
+        playPauseBtn.addEventListener('click', function() {
+            if (musicaFondo.paused) {
+                musicaFondo.play().catch(error => {
+                    console.error("Error al intentar reproducir (puede ser bloqueo de navegador o falta de interacción previa).", error);
+                    musicaFondo.load(); // Intenta recargar
+                    setTimeout(() => musicaFondo.play(), 500); // Intenta reproducir después de 0.5s
+                });
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+            } else {
+                musicaFondo.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+            }
+        });
+
+        musicaFondo.addEventListener('timeupdate', function() {
+            if (musicaFondo.duration) { 
+                const progress = (musicaFondo.currentTime / musicaFondo.duration) * 100;
+                progressBarFill.style.width = `${progress}%`;
+                currentTimeEl.textContent = formatTime(musicaFondo.currentTime);
+            }
+        });
+
+        progressBarBg.addEventListener('click', function(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = musicaFondo.duration;
+            if (duration) { 
+                musicaFondo.currentTime = (clickX / width) * duration;
+            }
+        });
+
+        // --- LÓGICA DEL COUNTDOWN (Fecha Corregida y Estilizado) ---
+        // La fecha objetivo para la cuenta regresiva es: 13 de Diciembre de 2025 a las 4:00 PM (Hora de Guatemala)
+        const targetDate = new Date("December 13, 2025 16:00:00 GMT-0600"); 
+
+        function updateCountdown() {
+            const now = new Date();
+            const distance = targetDate - now;
+
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<span class="time-value" style="font-size:30px; font-weight: 300; letter-spacing: 2px; color: var(--color-acento-dorado);">¡LA FIESTA HA COMENZADO!</span>';
+                document.querySelector('.titulo-espera').style.display = 'none'; 
+                clearInterval(countdownInterval);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        
+    </script>
+</body>
+</html>
